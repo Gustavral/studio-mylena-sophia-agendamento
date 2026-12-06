@@ -58,17 +58,18 @@
         --radius:18px;
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
+      html{scroll-behavior:smooth;overflow-x:clip}
       body{
         margin:0;background:var(--bg);color:var(--ink);
         font-family:"Jost",system-ui,sans-serif;font-weight:300;
         font-size:17px;line-height:1.55;
         -webkit-font-smoothing:antialiased;
+        overflow-x:clip;overflow-wrap:break-word;
       }
       img{display:block;max-width:100%}
       a{color:var(--pink-soft)}
       button,[role="button"],select,input{font-family:inherit;min-height:48px}
-      .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 20px;min-width:0}
 
       /* ---------- topo ---------- */
       .topbar{
@@ -77,7 +78,8 @@
         border-bottom:1px solid var(--line);
       }
       .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-      .brand{font-family:"Playfair Display",serif;font-size:1.28rem;font-weight:600;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1.1}
+      .brand{font-family:"Playfair Display",serif;font-size:1.28rem;font-weight:600;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1.1;min-width:0}
+      .topbar .btn{flex:none}
       .brand em{color:var(--pink);font-style:italic}
       .brand small{display:block;font-family:"Jost",sans-serif;font-weight:400;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:3px}
       .btn{
@@ -198,6 +200,7 @@
       /* agenda de janeiro */
       #agenda{border-top:1px solid var(--line)}
       .agenda-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:start}
+      .agenda-layout>*,.agenda-grid>*,.hero .wrap>*{min-width:0}
       .agenda-layout .sec-head{margin-bottom:26px}
       .agenda-blocos{display:grid;gap:14px}
       .agenda-bloco{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 20px}
@@ -210,18 +213,19 @@
       .agenda-nota{color:var(--muted);font-size:.97rem;margin:18px 0 0}
       .agenda-nota strong{color:var(--ink);font-weight:500}
       .agenda-cta{margin-top:22px}
-      .cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-      .cal-topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+      .cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:100%;min-width:0}
+      .cal-topo{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
       .cal-topo b{font-family:"Playfair Display",serif;font-size:1.35rem;font-weight:600;color:var(--ink)}
-      .cal-topo span{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-      .cal-semana,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
-      .cal-semana span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 0;font-weight:500}
+      .cal-topo span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+      .cal-semana,.cal-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;min-width:0}
+      .cal-semana span{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 0;font-weight:500;min-width:0;overflow:hidden}
       .cal-dia{
         aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
         border-radius:10px;font-size:1.02rem;line-height:1.1;border:1px solid transparent;
         background:transparent;color:var(--muted);min-height:44px;padding:4px 1px;width:100%;
+        min-width:0;overflow:hidden;
       }
-      .cal-dia small{font-size:.54rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;line-height:1.1}
+      .cal-dia small{font-size:.5rem;letter-spacing:0;text-transform:uppercase;font-weight:600;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       button.cal-dia{cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
       button.cal-dia:hover{transform:translateY(-1px)}
       .cal-dia.disponivel{background:var(--pink);color:#2b0716;font-weight:600}
@@ -236,8 +240,8 @@
       .cal-dia.fora{opacity:.36}
       .cal-dia.bloqueado{opacity:.42;background:rgba(248,239,243,.05);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,93,162,.55);cursor:not-allowed}
       button.cal-dia.selecionado{box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--pink-soft)}
-      .picker{display:grid;gap:16px}
-      .picker .cal{padding:18px 16px}
+      .picker{display:grid;gap:16px;min-width:0}
+      .picker .cal{padding:18px 14px}
       .picker-sel{font-size:.95rem;color:var(--pink-soft);margin:10px 0 0}
       .cal-dia.vazio{visibility:hidden}
       .cal-legenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
@@ -275,8 +279,9 @@
       .info-list .ic{flex:none;width:42px;height:42px;border:1px solid var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--pink)}
       .info-list .ic svg{width:19px;height:19px}
       .info-list b{display:block;font-weight:500;color:var(--ink)}
-      .info-list span,.info-list a{color:var(--muted);font-size:.98rem}
-      form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+      .info-list li>div{min-width:0}
+      .info-list span,.info-list a{color:var(--muted);font-size:.98rem;overflow-wrap:anywhere}
+      form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;min-width:0;max-width:100%}
       form h3{font-family:"Playfair Display",serif;font-size:1.45rem;font-weight:600;margin:0 0 6px}
       form .sub{color:var(--muted);font-size:.95rem;margin:0 0 22px}
       label{display:block;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-soft);margin:0 0 7px;font-weight:500}
@@ -295,11 +300,11 @@
       /* carrinho de serviços */
       .serv-add{display:flex;flex-wrap:wrap;gap:8px}
       .serv-add .item{
-        display:inline-flex;align-items:center;gap:8px;min-height:44px;
+        display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;
         background:var(--bg);border:1px solid var(--line);border-radius:999px;
         padding:7px 8px 7px 14px;color:var(--ink);cursor:pointer;font:inherit;
       }
-      .serv-add .item .nm{font-size:.95rem;line-height:1.25}
+      .serv-add .item .nm{font-size:.95rem;line-height:1.25;min-width:0;overflow-wrap:anywhere}
       .serv-add .item .pr{color:var(--pink-soft);font-weight:600;white-space:nowrap;font-size:.88rem}
       .serv-add .item .pr.consultar{color:var(--muted);font-weight:400;font-size:.8rem}
       .serv-add .item .acao{
@@ -315,7 +320,7 @@
       .carrinho .vazio{color:var(--muted);font-size:.94rem;margin:0;line-height:1.45}
       .carrinho ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
       .carrinho li{display:flex;align-items:center;gap:10px;font-size:.98rem}
-      .carrinho li .nm{flex:1 1 auto;line-height:1.3}
+      .carrinho li .nm{flex:1 1 auto;line-height:1.3;min-width:0;overflow-wrap:anywhere}
       .carrinho li .pr{color:var(--pink-soft);font-weight:600;white-space:nowrap}
       .carrinho li .pr.consultar{color:var(--muted);font-weight:400;font-size:.85rem;white-space:nowrap}
       .carrinho li .remover{
@@ -351,8 +356,8 @@
       }
       .continuar-flutuante[hidden]{display:none!important}
       .continuar-flutuante .cf-info{flex:0 1 auto;min-width:0}
-      .continuar-flutuante .cf-info b{display:block;font-size:1rem;color:var(--ink);white-space:nowrap;line-height:1.25}
-      .continuar-flutuante .cf-info span{display:block;font-size:.92rem;color:var(--pink-soft);font-weight:600;white-space:nowrap}
+      .continuar-flutuante .cf-info b{display:block;font-size:1rem;color:var(--ink);white-space:nowrap;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+      .continuar-flutuante .cf-info span{display:block;font-size:.92rem;color:var(--pink-soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .continuar-flutuante .btn{flex:1 1 auto;min-height:60px;font-size:1.22rem;padding:14px 20px;box-shadow:0 10px 26px rgba(255,93,162,.35)}
       body.tem-continuar .wa-float{bottom:110px}
       body.tem-continuar footer{padding-bottom:190px}
@@ -407,7 +412,8 @@
         padding:16px 18px;margin:18px 0 22px;text-align:left;font-size:1rem;color:var(--ink);
       }
       .confirmacao .resumo div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
-      .confirmacao .resumo span{color:var(--muted)}
+      .confirmacao .resumo span{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+      .confirmacao .resumo b{flex:none;text-align:right}
       .confirmacao .btn{width:100%}
       .confirmacao .voltar{background:none;border:none;color:var(--muted);cursor:pointer;margin-top:12px;font-size:.95rem;text-decoration:underline;min-height:44px}
 
@@ -465,15 +471,25 @@
         section{padding:58px 0}
       }
       @media (max-width:460px){
+        .wrap{padding:0 16px}
         .galeria{columns:2;column-gap:12px}
         .galeria figure{margin-bottom:12px}
         .duas{grid-template-columns:1fr}
-        form,.confirmacao{padding:24px 20px}
+        form,.confirmacao{padding:24px 18px}
         .servicos .nome{font-size:1.15rem;white-space:normal}
-        .cal{padding:16px 12px}
-        .cal-dias,.cal-semana{gap:4px}
-        .cal-dia{font-size:.95rem;border-radius:8px}
-        .cal-dia small{font-size:.48rem}
+        .brand{font-size:1.08rem}
+        .brand small{font-size:.6rem;letter-spacing:.2em}
+        .topbar .btn.small{padding:8px 16px;font-size:.9rem}
+        .cal{padding:14px 10px}
+        .cal-topo b{font-size:1.18rem}
+        .cal-topo span{font-size:.68rem;letter-spacing:.1em}
+        .cal-dias,.cal-semana{gap:3px}
+        .cal-semana span{font-size:.62rem;letter-spacing:.04em}
+        .cal-dia{font-size:.92rem;border-radius:8px;min-height:40px;padding:3px 0}
+        .cal-dia small{font-size:.44rem}
+        .picker .cal{padding:14px 10px}
+        .galeria figcaption{flex-wrap:wrap}
+        label{letter-spacing:.08em}
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
@@ -623,11 +639,6 @@
                 <p class="dias">22, 23 e 24 de janeiro</p>
                 <p class="desc">Nesses três dias os atendimentos são em Paracambi.</p>
               </div>
-              <div class="agenda-bloco fora">
-                <p class="local">Fora · outra cidade</p>
-                <p class="dias">Demais dias de janeiro</p>
-                <p class="desc">Nos outros dias de janeiro ela está fora, atendendo em outra cidade. Ela atende em outra cidade 1 vez por mês e fica uns 4 dias fora.</p>
-              </div>
             </div>
             <p class="agenda-nota">Achou seu dia? <strong>Escolha a data no formulário</strong> — a Mylena confirma o horário com você no WhatsApp.</p>
             <div class="agenda-cta">
@@ -665,9 +676,9 @@
               <button type="button" class="cal-dia disponivel" data-data="2027-01-19" aria-label="19 de janeiro — disponível em Iguaba Grande">19<small>Iguaba</small></button>
               <button type="button" class="cal-dia disponivel" data-data="2027-01-20" aria-label="20 de janeiro — disponível em Iguaba Grande">20<small>Iguaba</small></button>
               <span class="cal-dia fora" title="Fora — atendendo em outra cidade">21</span>
-              <button type="button" class="cal-dia paracambi" data-data="2027-01-22" aria-label="22 de janeiro — atendimento em Paracambi">22<small>Paracambi</small></button>
-              <button type="button" class="cal-dia paracambi" data-data="2027-01-23" aria-label="23 de janeiro — atendimento em Paracambi">23<small>Paracambi</small></button>
-              <button type="button" class="cal-dia paracambi" data-data="2027-01-24" aria-label="24 de janeiro — atendimento em Paracambi">24<small>Paracambi</small></button>
+              <button type="button" class="cal-dia paracambi" data-data="2027-01-22" aria-label="22 de janeiro — atendimento em Paracambi">22<small>Parac.</small></button>
+              <button type="button" class="cal-dia paracambi" data-data="2027-01-23" aria-label="23 de janeiro — atendimento em Paracambi">23<small>Parac.</small></button>
+              <button type="button" class="cal-dia paracambi" data-data="2027-01-24" aria-label="24 de janeiro — atendimento em Paracambi">24<small>Parac.</small></button>
               <span class="cal-dia fora" title="Fora — atendendo em outra cidade">25</span>
               <span class="cal-dia fora" title="Fora — atendendo em outra cidade">26</span>
               <button type="button" class="cal-dia disponivel" data-data="2027-01-27" aria-label="27 de janeiro — disponível em Iguaba Grande">27<small>Iguaba</small></button>
@@ -703,7 +714,7 @@
             </li>
             <li>
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-              <div><b>Horários</b><span id="horarios-txt">Das 9h às 19h, com atendimentos de 2 em 2 horas: 09:00, 11:00, 14:30 e 16:30 — pausa para almoço das 13h às 14h30 (o último começa às 16h30 e termina às 18h30). Em janeiro, confira os dias disponíveis na <a href="#agenda">Agenda de janeiro</a> — dias 22, 23 e 24 são em Paracambi.</span></div>
+              <div><b>Horários</b><span id="horarios-txt">Com atendimentos de 2 em 2 horas: 09:00, 11:00, 14:30, 16:30 e 18:30 — pausa para almoço das 13h às 14h30 (o último atendimento começa às 18h30). Em janeiro, confira os dias disponíveis na <a href="#agenda">Agenda de janeiro</a> — dias 22, 23 e 24 são em Paracambi.</span></div>
             </li>
             <li>
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
@@ -745,14 +756,15 @@
                 <button type="button" class="hora-chip" data-hora="11:00" aria-pressed="false">11:00</button>
                 <button type="button" class="hora-chip" data-hora="14:30" aria-pressed="false">14:30</button>
                 <button type="button" class="hora-chip" data-hora="16:30" aria-pressed="false">16:30</button>
+                <button type="button" class="hora-chip" data-hora="18:30" aria-pressed="false">18:30</button>
               </div>
               <p class="campo-dica bloqueados-dica" id="bloqueados-dica" style="display:none" role="note"></p>
-              <p class="campo-dica">Atendimento das 9h às 19h, de 2 em 2 horas, com pausa para almoço das 13h às 14h30. O último atendimento começa às 16:30 e termina às 18:30.</p>
+              <p class="campo-dica">Atendimentos de 2 em 2 horas, com pausa para almoço das 13h às 14h30. O último atendimento começa às 18:30.</p>
               <div class="aviso-horario" role="note" aria-label="Aviso: o horário pode sofrer atraso dependendo do procedimento">
                 <span class="ah-ic" aria-hidden="true">!</span>
                 <p><strong>Atenção: o horário pode sofrer atraso dependendo do procedimento.</strong><span>Cada atendimento leva em média 2 horas, e o tempo pode variar conforme o procedimento. Por isso os horários são de 2 em 2 horas — se ninguém agendou, o horário segue disponível.</span></p>
               </div>
-              <p class="erro-campo" id="erro-hora" role="alert">Escolha um dos horários acima — 09:00, 11:00, 14:30 ou 16:30. Os atendimentos são de 2 em 2 horas, das 9h às 19h, com pausa para almoço das 13h às 14h30.</p>
+              <p class="erro-campo" id="erro-hora" role="alert">Escolha um dos horários acima — 09:00, 11:00, 14:30, 16:30 ou 18:30. Os atendimentos são de 2 em 2 horas, com pausa para almoço das 13h às 14h30.</p>
             </div>
             <div class="campo">
               <label for="nome">Seu nome</label>
@@ -800,6 +812,7 @@
                   <button type="button" class="hora-chip cancel-chip" data-hora="11:00" aria-pressed="false">11:00</button>
                   <button type="button" class="hora-chip cancel-chip" data-hora="14:30" aria-pressed="false">14:30</button>
                   <button type="button" class="hora-chip cancel-chip" data-hora="16:30" aria-pressed="false">16:30</button>
+                  <button type="button" class="hora-chip cancel-chip" data-hora="18:30" aria-pressed="false">18:30</button>
                 </div>
                 <p class="erro-campo" id="erro-cancel" role="alert"></p>
               </div>
@@ -890,7 +903,7 @@
         }
         function rotuloCurto(cidade){
           var cl = classeCidade(cidade);
-          if(cl === 'paracambi') return 'Paracambi';
+          if(cl === 'paracambi') return 'Parac.';
           if(cl === 'rio') return 'Rio';
           return 'Iguaba';
         }
@@ -976,7 +989,6 @@
                 : (cl === 'paracambi' ? 'Nesses dias os atendimentos são em Paracambi.' : 'Nesses dias os atendimentos são no Rio.');
               html += '<div class="agenda-bloco' + (cl === 'disponivel' ? '' : ' ' + cl) + '"><p class="local">' + localTxt + '</p><p class="dias">' + faixas(dias) + ' de ' + nomeMes + '</p><p class="desc">' + desc + '</p></div>';
             });
-            html += '<div class="agenda-bloco fora"><p class="local">Fora · outra cidade</p><p class="dias">Demais dias de ' + nomeMes + '</p><p class="desc">Nos outros dias de ' + nomeMes + ' ela está fora, atendendo em outra cidade.</p></div>';
           });
           return html;
         }
@@ -1007,7 +1019,7 @@
           document.getElementById('agenda-cta-btn').textContent = 'Agendar meu horário';
           document.getElementById('form-nota').textContent = 'Agendamentos só para os dias marcados como disponíveis na agenda. A Mylena confirma a disponibilidade com você no WhatsApp.';
           document.getElementById('agendar-intro').innerHTML = 'Preencha ao lado com o serviço, o dia e o horário que você prefere. A confirmação chega no seu WhatsApp, direto com a Mylena. Escolha um dos dias disponíveis na <a href="#agenda">agenda</a>.';
-          document.getElementById('horarios-txt').innerHTML = 'Das 9h às 19h, com atendimentos de 2 em 2 horas: 09:00, 11:00, 14:30 e 16:30 — pausa para almoço das 13h às 14h30 (o último começa às 16h30 e termina às 18h30). Confira os dias e os locais de atendimento na <a href="#agenda">agenda</a>.';
+          document.getElementById('horarios-txt').innerHTML = 'Com atendimentos de 2 em 2 horas: 09:00, 11:00, 14:30, 16:30 e 18:30 — pausa para almoço das 13h às 14h30 (o último atendimento começa às 18h30). Confira os dias e os locais de atendimento na <a href="#agenda">agenda</a>.';
         }
 
         /* ── Leitura da planilha (CSV publicado na web) ── */
@@ -1370,11 +1382,11 @@
         // com pausa para almoço das 13h às 14h30.
         // Cada atendimento leva em média 2 horas (o tempo varia conforme o
         // procedimento), por isso os inícios são 09:00, 11:00, 14:30
-        // e 16:30 — o último começa às 16:30 e termina às 18:30.
+        // e 16:30, e o último às 18:30.
         // Sem campo de hora nativo: não dá para digitar nem abrir a rodinha.
         var erroHora = document.getElementById('erro-hora');
         var inputHora = document.getElementById('hora');
-        var HORARIOS_OK = ['09:00','11:00','14:30','16:30'];
+        var HORARIOS_OK = ['09:00','11:00','14:30','16:30','18:30'];
         var ERRO_HORA_PADRAO = erroHora.textContent;
         function horaValida(h){ return !h || HORARIOS_OK.indexOf(h) !== -1; }
 
@@ -1617,7 +1629,7 @@
               return;
             }
             if(!horaC){
-              mostrarErroCancel('Escolha o horário do agendamento — 09:00, 11:00, 14:30 ou 16:30.');
+              mostrarErroCancel('Escolha o horário do agendamento — 09:00, 11:00, 14:30, 16:30 ou 18:30.');
               document.getElementById('cancel-horarios').scrollIntoView({behavior:'smooth', block:'center'});
               return;
             }
